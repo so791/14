@@ -1,0 +1,118 @@
+﻿using System;
+using System.Collections.Generic;
+public class Instrument
+{
+    public virtual void Play() => Console.WriteLine("Играет музыка...");
+}
+
+public class Guitar : Instrument
+{
+    public override void Play() => Console.WriteLine("Брень-брень!");
+}
+
+public class Drum : Instrument
+{
+    public override void Play() => Console.WriteLine("Бум-бум!");
+}
+
+//  Классы для Program2: Сообщения
+public class Message
+{
+    public virtual void Send() => Console.WriteLine("Сообщение отправлено.");
+}
+
+public class Email : Message
+{
+    public override void Send() => Console.WriteLine("Email отправлен!");
+}
+
+public class SMS : Message
+{
+    public override void Send() => Console.WriteLine("SMS отправлено!");
+}
+
+// Классы для Program3: Еда
+public class Food
+{
+    public virtual void Eat() => Console.WriteLine("Едим...");
+}
+
+public class Pizza : Food
+{
+    public override void Eat() => Console.WriteLine("Едим пиццу!");
+}
+
+public class Burger : Food
+{
+    public override void Eat() => Console.WriteLine("Едим бургер!");
+}
+
+//  Классы для Program4: Фигуры (абстрактный класс) 
+public abstract class Shape
+{
+    public abstract string Draw();
+}
+
+public class Circle : Shape
+{
+    public override string Draw() => "Рисую круг";
+}
+
+public class Triangle : Shape
+{
+    public override string Draw() => "Рисую треугольник";
+}
+
+//  Классы для Program5: Игроки 
+public class Player
+{
+    public virtual void Attack() => Console.WriteLine("Атакую!");
+}
+
+public class Warrior : Player
+{
+    public override void Attack() => Console.WriteLine("Рублю мечом!");
+}
+
+public class Archer : Player
+{
+    public override void Attack() => Console.WriteLine("Стреляю из лука!");
+}
+
+// Единая точка входа для всей программы
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        Console.OutputEncoding = System.Text.Encoding.UTF8;
+
+        Console.WriteLine(" Демонстрация 1: Инструменты ");
+        Instrument[] band = { new Guitar(), new Drum(), new Instrument() };
+        foreach (var i in band) i.Play();
+        Console.WriteLine("");
+
+        Console.WriteLine("Демонстрация 2: Сообщения");
+        Message[] messages = { new Email(), new SMS(), new Message() };
+        foreach (var m in messages) m.Send();
+        Console.WriteLine("");
+
+        Console.WriteLine("Демонстрация 3: Еда");
+        Food[] lunch = { new Pizza(), new Burger(), new Food() };
+        foreach (var f in lunch) f.Eat();
+        Console.WriteLine("");
+
+        Console.WriteLine("Демонстрация 4: Фигуры (с абстрактным классом)");
+        // new Shape() - это ошибка, так как Shape абстрактный класс
+        Shape[] shapes = { new Circle(), new Triangle() };
+        foreach (var s in shapes) Console.WriteLine(s.Draw());
+        Console.WriteLine("");
+
+        Console.WriteLine("Демонстрация 5: Игроки");
+        Player[] team = { new Warrior(), new Archer(), new Player() };
+        foreach (var p in team) p.Attack();
+        Console.WriteLine("");
+
+        Console.WriteLine("Нажмите любую клавишу для выхода...");
+        Console.ReadLine(); // Один Console.ReadLine() в конце для удержания консоли открытой
+    }
+}
